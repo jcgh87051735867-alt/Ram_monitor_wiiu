@@ -1,0 +1,23 @@
+name: Compilar Plugin Aroma (.wps)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-wps:
+    runs-on: ubuntu-latest
+    container:
+      image: wiiuenv/devkitppc:latest
+    steps:
+      - name: Checkout codigo
+        uses: actions/checkout@v4
+
+      - name: Compilar ram_monitor.wps
+        run: make
+
+      - name: Subir archivo .wps listo para descargar
+        uses: actions/upload-artifact@v4
+        with:
+          name: ram_monitor-aroma-plugin
+          path: ram_monitor.wps
